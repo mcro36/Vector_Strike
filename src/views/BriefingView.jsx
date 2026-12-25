@@ -3,19 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import challengesData from '../data/challenges';
 
-const getPhase = (challengeId) => {
-    if (challengeId === 1) return 1;
-    if (challengeId <= 11) return 2;
-    if (challengeId <= 21) return 3;
-    return 4;
-};
-
 export default function BriefingView() {
     const { playerName, currentChallengeId, diamonds, resetGame } = useGameStore();
     const navigate = useNavigate();
 
     const challengeData = challengesData.find(c => c.id === currentChallengeId);
-    const currentPhase = getPhase(currentChallengeId);
 
     // Dynamic Rank based on challengeId
     const currentRank = (() => {

@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import { supabase } from '../lib/supabaseClient';
-import challengesData from '../data/challenges';
 
 // Rank thresholds based on challenge progress (1-31)
 export const getRank = (challengeId) => {
@@ -13,14 +12,6 @@ export const getRank = (challengeId) => {
     if (challengeId <= 29) return "Ten. Coronel";
     if (challengeId <= 30) return "Coronel";
     return "General";
-};
-
-// Calculate phase based on challenge ID
-const getPhase = (challengeId) => {
-    if (challengeId === 1) return 1; // Treino
-    if (challengeId <= 11) return 2; // Cinemática
-    if (challengeId <= 21) return 3; // Dinâmica
-    return 4; // Global
 };
 
 export const useGameStore = create((set, get) => ({
@@ -43,6 +34,10 @@ export const useGameStore = create((set, get) => ({
                 .select('*')
                 .eq('player_name', trimmedName)
                 .maybeSingle();
+
+            // Supabase returns failures instead of throwing them. Without this check,
+            // a failed lookup would be treated as "player not found".
+            if (error) throw error;
 
             if (data) {
                 // Load existing profile
@@ -69,17 +64,17 @@ export const useGameStore = create((set, get) => ({
                     .select()
                     .single();
 
-                if (newProfile) {
-                    set({
-                        playerName: newProfile.player_name,
-                        avatar: newProfile.avatar,
-                        diamonds: newProfile.diamonds,
-                        totalXp: newProfile.total_xp,
-                        currentChallengeId: newProfile.challenge_id,
-                        isLoading: false
-                    });
-                    return { success: true, isNew: true };
-                }
+                if (createError) throw createError;
+
+                set({
+                    playerName: newProfile.player_name,
+                    avatar: newProfile.avatar,
+                    diamonds: newProfile.diamonds,
+                    totalXp: newProfile.total_xp,
+                    currentChallengeId: newProfile.challenge_id,
+                    isLoading: false
+                });
+                return { success: true, isNew: true };
             }
         } catch (err) {
             console.error("Supabase Login Error:", err);

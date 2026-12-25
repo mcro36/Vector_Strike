@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
-import { useGameStore, getRank } from '../store/gameStore';
+import { getRank } from '../store/gameStore';
 import { Trophy, ArrowLeft, Shield } from 'lucide-react';
 
 export default function RankingView() {
@@ -19,9 +19,8 @@ export default function RankingView() {
                     .order('total_xp', { ascending: false })
                     .limit(50);
 
-                if (data) {
-                    setLeaderboard(data);
-                }
+                if (error) throw error;
+                setLeaderboard(data);
             } catch (err) {
                 console.error("Error fetching ranking:", err);
             } finally {

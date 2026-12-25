@@ -1,16 +1,31 @@
-# React + Vite
+# Vector Strike
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Jogo educativo de física com tema militar: o jogador resolve missões, ganha diamantes e XP, sobe de patente e disputa o ranking global. Feito com React, Vite, Zustand, Tailwind e Supabase.
 
-Currently, two official plugins are available:
+## Rodar localmente
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. `npm ci`
+2. Copie `.env.example` para `.env.local` e preencha com a URL e a chave pública do projeto Supabase.
+3. `npm run dev`
 
-## React Compiler
+`npm run lint` verifica o código e `npm run build` gera a versão de produção em `dist`. O build falha se as variáveis do Supabase não estiverem definidas.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Banco de dados
 
-## Expanding the ESLint configuration
+O esquema fica em `supabase/migrations`. Para aplicá-lo com a CLI do Supabase:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+supabase link --project-ref <ref-do-projeto>
+supabase db push
+```
+
+O jogo não tem autenticação: o jogador é identificado apenas pelo nome. Por isso, qualquer pessoa com a chave pública pode alterar o progresso de qualquer perfil. Não guarde dados pessoais nessa tabela.
+
+## Publicar
+
+A publicação é manual, pelo GitHub Actions: **Actions > Deploy > Run workflow**, na branch `main`. O workflow envia o build para a branch `gh-pages`, servida pelo GitHub Pages.
+
+Antes da primeira execução, crie em **Settings > Secrets and variables > Actions > Variables**:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY` (somente a chave pública)

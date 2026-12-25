@@ -85,6 +85,7 @@ export default function LoginView() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="NOME"
+                        maxLength={30}
                         className="bg-slate-900 border border-slate-700 focus:border-tactical-cyan py-2 px-3 text-center text-white outline-none font-mono text-base transition-colors w-full uppercase placeholder-slate-600 flex-1"
                         autoComplete="off"
                     />

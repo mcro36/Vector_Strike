@@ -13,7 +13,7 @@ const getPhase = (challengeId) => {
 };
 
 export default function GameplayView() {
-    const { currentChallengeId, addDiamonds, avatar } = useGameStore();
+    const { currentChallengeId, addDiamonds } = useGameStore();
     const navigate = useNavigate();
 
     const challengeData = challengesData.find(c => c.id === currentChallengeId);

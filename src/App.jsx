@@ -10,7 +10,7 @@ import ShopView from './views/ShopView';
 import RankingView from './views/RankingView';
 
 function App() {
-  const { playerName, login, isLoading } = useGameStore();
+  const { playerName, login } = useGameStore();
   const [isBooting, setIsBooting] = useState(true);
 
   useEffect(() => {
