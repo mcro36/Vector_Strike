@@ -29,7 +29,7 @@ const newThreat = (rng, mortarX) => {
     const spots = [];
     for (let x = MORTAR_MIN; x <= MORTAR_MAX; x++) {
         const distance = Math.abs(x - mortarX);
-        if (distance >= 15 && distance <= 40) spots.push(x);
+        if (distance >= 20 && distance <= 40) spots.push(x);
     }
     return { shelter: pick(rng, spots), shellTime: randInt(rng, 3, 6) };
 };

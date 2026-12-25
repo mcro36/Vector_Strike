@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useGameStore } from './store/gameStore';
 import LoginView from './views/LoginView';
@@ -8,7 +8,9 @@ import FeedbackView from './views/FeedbackView';
 import CampaignView from './views/CampaignView';
 import ShopView from './views/ShopView';
 import RankingView from './views/RankingView';
-import BattleView from './views/BattleView';
+
+// Loaded on demand: it brings in the 3D engine.
+const BattleView = lazy(() => import('./views/BattleView'));
 
 function App() {
   const { playerName, login } = useGameStore();
@@ -43,7 +45,7 @@ function App() {
         <Routes>
           <Route path="/" element={!playerName ? <LoginView /> : <Navigate to="/campaign" />} />
           {/* Prototype: needs neither login nor database */}
-          <Route path="/battle" element={<BattleView onExit={() => { window.location.hash = '/'; }} />} />
+          <Route path="/battle" element={<Suspense fallback={<p className="p-6">Preparando o campo...</p>}><BattleView onExit={() => { window.location.hash = '/'; }} /></Suspense>} />
           <Route path="/hub" element={playerName ? <BriefingView /> : <Navigate to="/" />} />
           <Route path="/mission" element={playerName ? <GameplayView /> : <Navigate to="/" />} />
           <Route path="/result" element={playerName ? <FeedbackView /> : <Navigate to="/" />} />

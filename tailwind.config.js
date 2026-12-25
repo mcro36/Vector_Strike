@@ -16,6 +16,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        battle: ['"Barlow Semi Condensed"', 'Inter', 'system-ui', 'sans-serif'],
       }
     },
   },

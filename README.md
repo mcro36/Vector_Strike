@@ -1,6 +1,6 @@
 # Vector Strike
 
-Jogo de turnos com tema militar em que a física decide as ações. O jogador ganha diamantes e XP, sobe de patente e disputa o ranking global. Feito com React, Vite, Zustand, Tailwind e Supabase.
+Jogo de turnos com tema militar em que a física decide as ações. O jogador ganha diamantes e XP, sobe de patente e disputa o ranking global. Feito com React, Vite, three.js, Zustand, Tailwind e Supabase.
 
 ## Rodar localmente
 
@@ -10,7 +10,7 @@ Jogo de turnos com tema militar em que a física decide as ações. O jogador ga
 
 ## Batalha da ponte
 
-Protótipo do combate por turnos, em `/#/battle`. Roda sem conta e sem banco. As regras ficam em `src/battle/engine.js`, separadas da tela.
+Protótipo do combate por turnos, em `/#/battle`. Roda sem conta e sem banco. As regras ficam em `src/battle/engine.js`, separadas da tela. O cenário 3D, feito com three.js e modelos gerados por código, fica em `src/battle/scene`.
 
 ## Comandos
 
