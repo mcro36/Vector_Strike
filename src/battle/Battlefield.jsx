@@ -71,6 +71,8 @@ export default function Battlefield({ state, controlsRef, onAim }) {
         }
         sceneRef.current = scene;
         scene.renderer.setAnimationLoop(() => {
+            // React detaches the refs a moment before the effect is cleaned up.
+            if (!host.current) return;
             const controls = controlsRef.current?.getBoundingClientRect();
             const bottom = host.current.getBoundingClientRect().bottom;
             scene.setInset(controls ? Math.max(0, bottom - controls.top) : 0);
