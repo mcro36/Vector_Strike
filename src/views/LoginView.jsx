@@ -30,7 +30,7 @@ export default function LoginView() {
             <div className="absolute inset-0 opacity-10 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:20px_20px] z-0"></div>
 
             {/* Central Panel: Login Info & Avatars */}
-            <div className="panel-tactical w-[90%] max-w-4xl flex flex-col items-center gap-6 relative z-10 p-8">
+            <div className="panel-tactical w-[90%] max-w-4xl flex flex-col items-center gap-4 relative z-10 p-6">
                 {/* 1 - TITLE FIX: Added py-2 padding and leading-normal to prevent cutoff of the 3D/shadow fonts */}
                 <div className="text-center w-full whitespace-nowrap py-2">
                     <h1 className="text-3xl md:text-4xl font-black text-white tracking-[0.2em] mb-1 truncate leading-normal">
@@ -102,6 +102,9 @@ export default function LoginView() {
                         )}
                     </button>
                 </div>
+                <button onClick={() => navigate('/battle')} className="-mt-3 text-xs text-slate-300 underline underline-offset-4 hover:text-white">
+                    Testar a batalha da ponte, sem conta
+                </button>
                 {isLoading && (
                     <p className="text-[10px] text-tactical-cyan font-mono animate-pulse -mt-4 uppercase tracking-[0.3em]">
                         Sincronizando Perfil...

@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useGameStore } from '../store/gameStore';
-import { ArrowLeft, BarChart } from 'lucide-react';
+import { ArrowLeft, Swords } from 'lucide-react';
 import challengesData from '../data/challenges';
 
 const getPhase = (challengeId) => {
@@ -87,9 +87,9 @@ export default function CampaignView() {
                     </div>
 
                     <div className="mt-6 pt-4 border-t border-slate-800">
-                        <button className="w-full panel-tactical !p-2 flex items-center justify-center gap-2 border-tactical-alert/50 text-tactical-alert hover:bg-tactical-alert/10 transition group">
-                            <BarChart size={14} className="group-hover:scale-110 transition" />
-                            <span className="text-[9px] font-bold uppercase tracking-widest">Dificuldade</span>
+                        <button onClick={() => navigate('/battle')} className="w-full panel-tactical !p-2 flex items-center justify-center gap-2 border-tactical-alert/50 text-tactical-alert hover:bg-tactical-alert/10 transition group">
+                            <Swords size={14} className="group-hover:scale-110 transition" />
+                            <span className="text-[9px] font-bold uppercase tracking-widest">Batalha da ponte (protótipo)</span>
                         </button>
                     </div>
                 </div>

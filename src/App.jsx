@@ -8,6 +8,7 @@ import FeedbackView from './views/FeedbackView';
 import CampaignView from './views/CampaignView';
 import ShopView from './views/ShopView';
 import RankingView from './views/RankingView';
+import BattleView from './views/BattleView';
 
 function App() {
   const { playerName, login } = useGameStore();
@@ -41,6 +42,8 @@ function App() {
       <div className="w-screen h-screen overflow-hidden bg-tactical-dark relative">
         <Routes>
           <Route path="/" element={!playerName ? <LoginView /> : <Navigate to="/campaign" />} />
+          {/* Prototype: needs neither login nor database */}
+          <Route path="/battle" element={<BattleView onExit={() => { window.location.hash = '/'; }} />} />
           <Route path="/hub" element={playerName ? <BriefingView /> : <Navigate to="/" />} />
           <Route path="/mission" element={playerName ? <GameplayView /> : <Navigate to="/" />} />
           <Route path="/result" element={playerName ? <FeedbackView /> : <Navigate to="/" />} />

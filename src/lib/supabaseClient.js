@@ -7,4 +7,5 @@ if (!supabaseUrl || !supabaseAnonKey) {
     console.error("Supabase credentials missing. Check your .env file.");
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// The fallback lets screens that do not use the database, such as the battle, run without credentials.
+export const supabase = createClient(supabaseUrl || 'http://localhost:54321', supabaseAnonKey || 'missing');

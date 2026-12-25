@@ -17,6 +17,7 @@ export default function TacticalCalculator({ onClose }) {
             // Basic evaluation for simple tactical operations
             // We use Function instead of eval for a bit more safety in this context
             const result = new Function('return ' + display.replace(/[^-()\d/*+.]/g, ''))();
+            if (!Number.isFinite(result)) throw new Error('Invalid result');
             setDisplay(String(Number(result).toFixed(2)).replace(/\.00$/, ''));
         } catch {
             setDisplay('ERROR');
@@ -57,7 +58,7 @@ export default function TacticalCalculator({ onClose }) {
                     <button onClick={() => handleOp('+')} className="btn-tactical !py-2 !bg-slate-800 text-tactical-cyan">+</button>
 
                     <button onClick={() => handleDigit(0)} className="col-span-2 btn-tactical !py-2 !bg-slate-900">0</button>
-                    <button onClick={() => setDisplay(prev => prev.includes('.') ? prev : prev + '.')} className="btn-tactical !py-2 !bg-slate-900">.</button>
+                    <button onClick={() => setDisplay(prev => /\.\d*$/.test(prev) ? prev : prev + '.')} className="btn-tactical !py-2 !bg-slate-900">.</button>
                     <button onClick={calculate} className="btn-tactical !py-2 !bg-tactical-cyan !text-slate-900 font-bold">=</button>
                 </div>
             </div>

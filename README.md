@@ -1,6 +1,6 @@
 # Vector Strike
 
-Jogo educativo de física com tema militar: o jogador resolve missões, ganha diamantes e XP, sobe de patente e disputa o ranking global. Feito com React, Vite, Zustand, Tailwind e Supabase.
+Jogo de turnos com tema militar em que a física decide as ações. O jogador ganha diamantes e XP, sobe de patente e disputa o ranking global. Feito com React, Vite, Zustand, Tailwind e Supabase.
 
 ## Rodar localmente
 
@@ -8,18 +8,17 @@ Jogo educativo de física com tema militar: o jogador resolve missões, ganha di
 2. Copie `.env.example` para `.env.local` e preencha com a URL e a chave pública do projeto Supabase.
 3. `npm run dev`
 
-`npm run lint` verifica o código e `npm run build` gera a versão de produção em `dist`. O build falha se as variáveis do Supabase não estiverem definidas.
+## Batalha da ponte
+
+Protótipo do combate por turnos, em `/#/battle`. Roda sem conta e sem banco. As regras ficam em `src/battle/engine.js`, separadas da tela.
+
+## Comandos
+
+`npm test` testa as regras da batalha, `npm run lint` verifica o código e `npm run build` gera a versão de produção em `dist`. O build falha se as variáveis do Supabase não estiverem definidas.
 
 ## Banco de dados
 
-O esquema fica em `supabase/migrations`. Para aplicá-lo com a CLI do Supabase:
-
-```sh
-supabase link --project-ref <ref-do-projeto>
-supabase db push
-```
-
-O jogo não tem autenticação: o jogador é identificado apenas pelo nome. Por isso, qualquer pessoa com a chave pública pode alterar o progresso de qualquer perfil. Não guarde dados pessoais nessa tabela.
+O login, a campanha antiga e o ranking esperam uma tabela `profiles` com nome, diamantes, XP e missão atual. O projeto Supabase `Vector_Strike` tem outra estrutura, ligada ao Supabase Auth, e as telas ainda não foram adaptadas a ela. A batalha da ponte não depende do banco.
 
 ## Publicar
 
